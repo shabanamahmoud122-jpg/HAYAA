@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حياء - وجهتك الأولى للموضة المحتشمة</title>
+  <meta name="description" content="متجر حياء - أحدث صيحات الموضة المحتشمة للمرأة العصرية">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">توصيل مجاني للطلبات فوق 500 ج.م | خصم 20% على أول طلب</div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">☰</button>
+      <a href="index.html" class="logo">ح<span>ي</span>اء</a>
+      <nav class="nav" id="nav">
+        <a href="#products" onclick="closeMenu()">المنتجات</a>
+        <a href="#categories" onclick="closeMenu()">الأقسام</a>
+        <a href="#about" onclick="closeMenu()">عن حياء</a>
+        <a href="#contact" onclick="closeMenu()">اتصل بنا</a>
+        <a href="orders/" onclick="closeMenu()">تتبع طلبك</a>
+      </nav>
+      <div class="header-actions">
+        <button onclick="openCart()" title="السلة">
+          🛒
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>أناقة <span>محتشمة</span> للمرأة العصرية</h1>
+        <p>حياء بيقدملك أحدث صيحات الموضة المحتشمة بأعلى جودة وأفضل الأسعار. اختاري إطلالتك المثالية من مجموعتنا المميزة.</p>
+        <div class="hero-btns">
+          <a href="#products" class="btn btn-primary">تسوقي الآن</a>
+          <a href="#about" class="btn btn-outline">اعرفي أكثر</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://via.placeholder.com/500x550?text=حياء+للموضة" alt="حياء للموضة">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <div class="features">
+        <div class="feature-card">
+          <div class="icon">🚚</div>
+          <h4>توصيل سريع</h4>
+          <p>استلمي طلبك في خلال 3-7 أيام عمل</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🛡️</div>
+          <h4>جودة عالية</h4>
+          <p>منتجاتنا بأعلى معايير الجودة</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🔄</div>
+          <h4>إرجاع مجاني</h4>
+          <p>يمكنك الإرجاع خلال 14 يوم</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">💬</div>
+          <h4>دعم 24/7</h4>
+          <p>فريقنا دايماً موجود لمساعدتك</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-title">
+        <h2>الأقسام</h2>
+        <p>تصفحي مجموعتنا المتنوعة من الأقسام</p>
+        <div class="line"></div>
+      </div>
+      <div class="categories" id="categoriesGrid">
+        <div class="category-card" onclick="filterByCategory('فساتين')">
+          <div class="icon">👗</div>
+          <h3>فساتين</h3>
+          <p>أحدث صيحات الفساتين</p>
+        </div>
+        <div class="category-card" onclick="filterByCategory('أطقم')">
+          <div class="icon">👘</div>
+          <h3>أطقم</h3>
+          <p>أطقم أنيقة وجاهزة</p>
+        </div>
+        <div class="category-card" onclick="filterByCategory('بلوزات')">
+          <div class="icon">👚</div>
+          <h3>بلوزات</h3>
+          <p>بلوزات عصرية ومريحة</p>
+        </div>
+        <div class="category-card" onclick="filterByCategory('عبايات')">
+          <div class="icon">🧥</div>
+          <h3>عبايات</h3>
+          <p>عبايات فخمة وعملية</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-title">
+        <h2>منتجاتنا</h2>
+        <p>أحدث وأجمل القطع المختارة بعناية لك</p>
+        <div class="line"></div>
+      </div>
+      <div id="productsContainer" class="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>قصة حياء</h2>
+          <p>حياء مش مجرد متجر، حياء هو رسالة. بنؤمن إن الأناقة الحقيقية مش في التخلي عن المبادئ، لكن في الجمع بين الجمال والاحتشام بطريقة عصرية راقية.</p>
+          <p>بنقدم لك أحدث صيحات الموضة المحتشمة اللي تخليك تطلّي بإطلالة أنيقة ومتميزة في كل المناسبات. كل قطعة في مجموعتنا مختارة بعناية عشان تضمنلك الجودة والأناقة.</p>
+          <p>نفتخر إننا بنخدم مجتمع من السيدات الواعيات اللي بيقدروا التميز والجودة، وبنكون معاهم رحلة في عالم الموضة المحتشمة.</p>
+          <a href="#products" class="btn btn-primary" style="margin-top:10px">تسوقي الآن</a>
+        </div>
+        <div class="about-image">
+          <img src="https://via.placeholder.com/500x400?text=عن+حياء" alt="عن حياء">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>اتصل بنا</h2>
+        <p>عندك سؤال أو استفسار؟ تواصلي معانا</p>
+        <div class="line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>معلومات التواصل</h3>
+          <div class="info-item">
+            <span class="icon">📍</span>
+            <p id="contactAddress">القاهرة، مصر</p>
+          </div>
+          <div class="info-item">
+            <span class="icon">📞</span>
+            <p id="contactPhone">01012345678</p>
+          </div>
+          <div class="info-item">
+            <span class="icon">✉️</span>
+            <p id="contactEmail">info@haya-store.com</p>
+          </div>
+          <div class="info-item">
+            <span class="icon">🕐</span>
+            <p id="contactHours">السبت - الخميس من 10 صباحاً إلى 10 مساءً</p>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:12px">
+            <a href="#" id="facebookLink" target="_blank" style="font-size:28px;color:#1877F2;transition:0.3s">📘</a>
+            <a href="#" id="instagramLink" target="_blank" style="font-size:28px;color:#E4405F;transition:0.3s">📸</a>
+            <a href="#" id="whatsappLink" target="_blank" style="font-size:28px;color:#25D366;transition:0.3s">💬</a>
+          </div>
+        </div>
+        <div class="contact-form">
+          <input type="text" id="msgName" placeholder="الاسم">
+          <input type="email" id="msgEmail" placeholder="البريد الإلكتروني">
+          <input type="text" id="msgSubject" placeholder="الموضوع">
+          <textarea id="msgBody" placeholder="رسالتك"></textarea>
+          <button class="btn btn-primary" onclick="sendMessage()">إرسال الرسالة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="margin-bottom:15px;display:inline-block">ح<span>ي</span>اء</a>
+          <p>وجهتك الأولى لأحدث صيحات الموضة المحتشمة للمرأة العصرية. نقدم لك تشكيلة مميزة من الفساتين والأطقم والعبايات بأعلى جودة.</p>
+        </div>
+        <div>
+          <h4>روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#products">المنتجات</a></li>
+            <li><a href="#categories">الأقسام</a></li>
+            <li><a href="#about">عن حياء</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>خدمة العملاء</h4>
+          <ul class="footer-links">
+            <li><a href="orders/">تتبع طلبك</a></li>
+            <li><a href="#contact">الشحن والتوصيل</a></li>
+            <li><a href="#contact">سياسة الإرجاع</a></li>
+            <li><a href="#contact">الاستفسارات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>تواصل معنا</h4>
+          <ul class="footer-links">
+            <li><a href="#" id="footerFacebook">فيسبوك</a></li>
+            <li><a href="#" id="footerInstagram">انستجرام</a></li>
+            <li><a href="#" id="footerWhatsapp">واتساب</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>جميع الحقوق محفوظة &copy; 2026 متجر حياء</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>سلة التسوق</h3>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="icon">🛒</div>
+        <p>سلة التسوق فارغة</p>
+        <p style="font-size:13px;margin-top:6px">تصفحي المنتجات وأضيفي ما يعجبك</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>الإجمالي:</span>
+        <span id="cartTotal">0 ج.م</span>
+      </div>
+      <button class="btn btn-primary" onclick="openCheckout()">إتمام الطلب</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+      <h2>إتمام الطلب</h2>
+      <p class="subtitle">أدخلي بياناتك عشان نوصلك الطلب</p>
+      <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>الاسم بالكامل *</label>
+          <input type="text" id="orderName" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>رقم الموبايل *</label>
+            <input type="tel" id="orderPhone" required>
+          </div>
+          <div class="form-group">
+            <label>رقم موبايل آخر (اختياري)</label>
+            <input type="tel" id="orderPhone2">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>المدينة *</label>
+          <input type="text" id="orderCity" required>
+        </div>
+        <div class="form-group">
+          <label>العنوان بالكامل *</label>
+          <textarea id="orderAddress" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>ملاحظات للطلب</label>
+          <textarea id="orderNotes"></textarea>
+        </div>
+        <div style="background:var(--bg);padding:14px;border-radius:8px;margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px">
+            <span>المجموع الفرعي:</span>
+            <span id="checkoutSubtotal">0 ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px">
+            <span>الشحن:</span>
+            <span id="checkoutShipping">0 ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px">
+            <span>الضريبة:</span>
+            <span id="checkoutTax">0 ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:700;color:var(--dark);padding-top:8px;border-top:1px solid var(--border)">
+            <span>الإجمالي:</span>
+            <span id="checkoutTotal">0 ج.م</span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:14px">تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div class="notification" id="notification"></div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
